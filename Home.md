@@ -11,7 +11,7 @@
 
 
 In general, the steps involved in creating semantic descriptions with Pheoscript are as follows:
-
+- Requirements: you have to install [phyton](https://www.python.org/downloads/), [vscode](https://code.visualstudio.com/download).
 - Install [Phenoscript for VS Code](https://github.com/sergeitarasov/PhenoScript/wiki/Configure-Phenoscript-VS-Code), and the [Phenospy Python package](https://github.com/sergeitarasov/PhenoScript/wiki/Install-Phenospy).
 
 - Configure [your project and snippets](https://github.com/sergeitarasov/PhenoScript/wiki/Configure-Snippets-and-Project).
