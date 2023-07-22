@@ -1,27 +1,10 @@
-# Install Phenospy package
-
-## Install
-
-In most cases, Phenospy package can be installed directly from the [PyPI repository](https://pypi.org/project/phenospy/) by running the following command in your terminal (macOS) or a command prompt (Windows):
-
-```{bash}
-pip install phenospy
-```
-
-in the event that this does not work, it may be due to the following reasons:
-
-- You do not have Python >=3.0 installed.
-- You do not have pip installed.
-
-Below are instructions on how to resolve these issues. Whenever they are fixed, run pip again.
-
-Additinally, 
+# Install Python, PIP, and the Phenospy package
 
 ## Install Python >=3.0
 
 If you are a new user with Python 2 installed, you should uninstall it and install Python 3 instead. For more information, please refer to [this discussion](https://stackoverflow.com/questions/3819449/how-to-uninstall-python-2-7-on-a-mac-os-x-10-6-4).
 
-One of the simplest ways to install Python 3 is to install [Anaconda](https://www.anaconda.com/) that automatically installs Python 3.
+One of the simplest ways to install Python 3 is to install [Anaconda](https://www.anaconda.com/) which automatically installs Python 3.
 
 
 ## Install pip
@@ -32,11 +15,12 @@ Pip is usually pre-installed with Python on macOS and Windows. However, if pip i
 ```{bash}
 curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
 ```
-2. Type the following command to run the get-pip.py script and install pip:
 
+2. Type the following command to run the get-pip.py script and install pip:
 ```{bash}
 sudo python get-pip.py
 ````
+
 3. Verify that pip is installed by typing the following command:
 ```{bash}
 pip --version
@@ -55,3 +39,18 @@ py -m ensurepip --default-pip
 ```
 py -m pip install --upgrade pip
 ```
+
+## Install Phenospy
+
+In most cases, Phenospy package can be installed directly from the [PyPI repository](https://pypi.org/project/phenospy/) by running the following command in your terminal (macOS) or a command prompt (Windows):
+
+```{bash}
+pip install phenospy
+```
+
+In the event that this does not work, it may be due to the following reasons:
+
+- You do not have Python >=3.0 installed.
+- You do not have pip installed.
+
+See the instructions above on how to install Python and pip. 
