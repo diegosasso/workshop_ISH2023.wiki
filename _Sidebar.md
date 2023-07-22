@@ -31,4 +31,4 @@
 
 ## Welcome
 
-Welcome to the GitHub wiki pages of the ISH 20203 workshop "An introduction to computable phenotype descriptions of Hymenoptera". Here you can find tutorials and information for Phenoscript and Phenospy, as well as for some concepts and other methods dealing with semantic descriptions of phenotypes.
+Welcome to the GitHub wiki pages of the ISH 2023 workshop "An introduction to computable phenotype descriptions of Hymenoptera". Here you can find tutorials and information for Phenoscript and Phenospy, as well as for some concepts and other methods dealing with semantic descriptions of phenotypes.
