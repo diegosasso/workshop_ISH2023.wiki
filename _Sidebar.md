@@ -1,4 +1,4 @@
-# Phenoscript & Phenospy wiki
+# ISH2023 workshop wiki
 
 <!-- Begin sidebar -->
 
@@ -6,19 +6,20 @@
   
   ## Navigation
   
-  - [Home](https://github.com/sergeitarasov/PhenoScript/wiki)
-  - [Intro to Phenoscript Language](https://github.com/sergeitarasov/PhenoScript/wiki/Introduction-to-Phenoscript-Language)
-  - [About Semantic Descriptions](https://github.com/sergeitarasov/PhenoScript/wiki/General-Concept)
-  - [Suggested Reading](https://github.com/sergeitarasov/PhenoScript/wiki/Suggested_Reading)
-  - [Install Phenoscript](https://github.com/sergeitarasov/PhenoScript/wiki/Configure-Phenoscript-VS-Code)
-  - [Install Phenospy](https://github.com/sergeitarasov/PhenoScript/wiki/Install-Phenospy)
-  - [Quick Start](https://github.com/sergeitarasov/PhenoScript/wiki/Quick-start)
-  - [Configure snippets](https://github.com/sergeitarasov/PhenoScript/wiki/Configure-Snippets-and-Project.md)
-  - [Issues](https://github.com/sergeitarasov/PhenoScript/wiki/Issues)
+  - [Home](https://github.com/diegosasso/workshop_ISH2023/wiki)
+  - [Intro to Phenoscript Language](https://github.com/diegosasso/workshop_ISH2023/wiki/Introduction-to-Phenoscript-Language)
+  - [About Semantic Descriptions](https://github.com/diegosasso/workshop_ISH2023/wiki/General-Concept)
+  - [Suggested Reading](https://github.com/diegosasso/workshop_ISH2023/wiki/Suggested_Reading)
+  - [Install Phenoscript](https://github.com/diegosasso/workshop_ISH2023/wiki/Configure-Phenoscript-VS-Code)
+  - [Install Phenospy](https://github.com/diegosasso/workshop_ISH2023/wiki/Install-Phenospy)
+  - [Configure snippets](https://github.com/diegosasso/workshop_ISH2023/wiki/Configure-Snippets-and-Project.md)
+  - [Quick Start](https://github.com/diegosasso/workshop_ISH2023/wiki/Quick-start)
+  - [Issues](https://github.com/diegosasso/workshop_ISH2023/wiki/Issues)
   
   ## Links
   
-  - [VS Code]()
+  - [VS Code](https://code.visualstudio.com/)
+  - [Python](https://www.python.org/downloads/)
   - [GitHub: Phenoscript VS Code](https://github.com/sergeitarasov/vscode-phenoscript)
   - [GitHub: Phenospy](https://github.com/sergeitarasov/PhenoScript)
   - [Phenoscape: Guide to Character Annotation](https://wiki.phenoscape.org/wiki/Guide_to_Character_Annotation)
@@ -30,5 +31,4 @@
 
 ## Welcome
 
-Welcome to Phenoscript & Phenospy GitHub pages! Here you can find tutorials and documentation for Phenoscript & Phenospy, as well as for the other methods dealing with semantic descriptions of phenotypes.
-
+Welcome to the GitHub wiki pages of the ISH 20203 workshop "An introduction to computable phenotype descriptions of Hymenoptera". Here you can find tutorials and information for Phenoscript and Phenospy, as well as for some concepts and other methods dealing with semantic descriptions of phenotypes.
