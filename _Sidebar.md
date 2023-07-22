@@ -12,7 +12,7 @@
   - [Suggested Reading](https://github.com/diegosasso/workshop_ISH2023/wiki/Suggested_Reading)
   - [Install Phenoscript](https://github.com/diegosasso/workshop_ISH2023/wiki/Configure-Phenoscript-VS-Code)
   - [Install Phenospy](https://github.com/diegosasso/workshop_ISH2023/wiki/Install-Phenospy)
-  - [Configure snippets](https://github.com/diegosasso/workshop_ISH2023/wiki/Configure-Snippets-and-Project.md)
+  - [Configure snippets](https://github.com/diegosasso/workshop_ISH2023/wiki/Configure-Snippets-and-Project)
   - [Quick Start](https://github.com/diegosasso/workshop_ISH2023/wiki/Quick-start)
   - [Issues](https://github.com/diegosasso/workshop_ISH2023/wiki/Issues)
   
