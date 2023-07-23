@@ -3,7 +3,7 @@
   <img src="https://github.com/diegosasso/workshop_ISH2023/blob/main/images/wasp_chars.png" width="800" title="Phenospy logo">
 </p> 
 
-Let's describe three traits of the hymenopteran insect from the figure above. It is a single individual female organism.
+Let's describe three traits (1-3) of the hymenopteran insect from the figure above. It is a single individual female organism.
 
 We will describe the traits in Phenoscript language in VScode, followed (optional) by converting it into OWL format and annotated natural language description in Markdown format using the Phenospy package.
 
