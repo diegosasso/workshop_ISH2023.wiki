@@ -1,4 +1,4 @@
-# Install Python, PIP, and the Phenospy package
+# Install Python, pip, and the Phenospy package
 
 ## Install Python >=3.0
 
@@ -6,6 +6,7 @@ If you are a new user with Python 2 installed, you should uninstall it and insta
 
 One of the simplest ways to install Python 3 is to install [Anaconda](https://www.anaconda.com/) which automatically installs Python 3.
 
+For macOS users: If you receive an error message related to Python certificates at any point when trying to run Phenospy, then you can run Install.Certificat.command in the Python folder.
 
 ## Install pip
 Pip is usually pre-installed with Python on macOS and Windows. However, if pip is not installed or you want to upgrade it to the latest version, you can follow these steps:
