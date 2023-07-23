@@ -1,10 +1,11 @@
 
-<a href="https://www.gbif.org/species/9555912"><img src="https://raw.githubusercontent.com/sergeitarasov/PhenoScript/main/examples/img/H_sicardi.jpg" alt="Helictopleurus sicardi" title="Helictopleurus sicardi" width="300" /></a>
+<p align="center">
+  <img src="https://github.com/diegosasso/workshop_ISH2023/blob/main/images/wasp_chars.png" width="800" title="Phenospy logo">
+</p> 
 
-Let's describe some traits of a dung beetle from the figure above. It is a male phenotype of the species [_Helictopleurus sicardi_](https://www.gbif.org/species/9555912) (Coleoptera: Scarabaeinae)  that occurs in Madagascar.
+Let's describe three traits of the hymenopteran insect from the figure above. It is a single individual female organism.
 
-
-We will describe the traits in Phenoscript language in VScode, followed by converting it into OWL format and annotated natural language description in Markdown format using the Phenospy package.
+We will describe the traits in Phenoscript language in VScode, followed (optional) by converting it into OWL format and annotated natural language description in Markdown format using the Phenospy package.
 
 # Requirements
 
@@ -12,7 +13,7 @@ You need to have the [Phenoscipt VS Code extension](https://github.com/diegosass
 
 *Note that to start using Phenoscript, one must first configure snippets in the `phs-config.yaml` file. Phenoscript extension comes with pre-cooked snippets from the AISM and HAO 2.0 ontologies by default, which we will use in this tutorial (no separate configuration is required).*
 
-# Phenoscript Description
+# Phenoscript Description: First example
 
 1. Open your 'my_description.phs' file in VS Code.
 2. Copy-paste the text below into 'my_description.phs'. Save the file again. Done!
@@ -20,28 +21,31 @@ You need to have the [Phenoscipt VS Code extension](https://github.com/diegosass
   ```py
   OTU = {
     DATA = {
-      uberon-male_organism:id-1 .rdfs-label 'Helictopleurus sicardi';
+      uberon-female_organism:id-1 .rdfs-label 'Genus species';
     }
 
     TRAITS = {
-      uberon-male_organism:id-1 > aism-protibia >> pato-black;
-      uberon-male_organism:id-1 > aism-pronotum >> pato-convex;
+      uberon-female_organism:id-1 > aism-protibia >> pato-black;
+      uberon-female_organism:id-1 > aism-pronotum >> pato-convex;
+      uberon-female_organism:id-1 > hao-metasoma >> pato-red;
     }
   }
   ```
 
-This simple Phenoscript description states that the male labeled 'Helictopleurus sicardi' has a black protibia and a convex pronotum.
+This simple Phenoscript description states that the female labeled 'Genus species' has a black protibia, a convex pronotum, and a red metasoma.
 
 Semantic descriptions can be thought of as graphs with nodes representing phenotype entities and edges representing relationships between them. Below is an example of how this graph can be visualized.
 
 ```mermaid
 graph LR
 
-    A(uberon-male_organism:id-1) -- .rdfs-label --> B(<font color=black>Helictopleurus sicardi)
-    A(uberon-male_organism:id-1) -- .has_part --> C(aism-protibia)
-    A(uberon-male_organism:id-1) -- .has_part --> C1(aism-pronotum)
-    C -- .bearer_of -->  D(pato-black)
-    C1 -- .bearer_of -->  D1(pato-convex)
+    A(uberon-female_organism:id-1) -- .rdfs-label --> B(<font color=black>Genus species)
+    A(uberon-female_organism:id-1) -- .has_part --> C1(aism-protibia)
+    A(uberon-female_organism:id-1) -- .has_part --> C2(aism-pronotum)
+    A(uberon-female_organism:id-1) -- .has_part --> C3(hao-metasoma)
+    C1 -- .bearer_of -->  D1(pato-black)
+    C2 -- .bearer_of -->  D2(pato-convex)
+    C3 -- .bearer_of -->  D3(pato-red)
 
     linkStyle default stroke:#0077be
     linkStyle 0 stroke:orange
@@ -49,11 +53,19 @@ graph LR
 
 ```
 
-Note that Phenoscript has the following syntax features. The symbol `:` represents a personalized tag that is any alphanumeric ID (i.e., `id-1`); this indicates that a node is the same across different lines of the code. This tag prevents us from having three different individuals (nodes) referring to `uberon-male_organism`. Furthermore, the symbols `>` and `>>` are aliases that serve as shortcuts to indicate `has part` and `bearer of` relationships respectively.
+Note that Phenoscript has the following syntax features. The symbol `:` represents a personalized tag that is any alphanumeric ID (i.e., `id-1`); this indicates that a node is the same across different lines of the code. This tag prevents us from having three different individuals (nodes) referring to `uberon-female_organism`. Furthermore, the symbols `>` and `>>` are aliases that serve as shortcuts to indicate `has part` and `bearer of` relationships respectively.
 
 [Introduction to Phenoscript](https://github.com/diegosasso/workshop_ISH2023/wiki/Introduction-to-Phenoscript-Language) provides detailed descriptions of the language's rules.
 
-# The following part is optional
+# Now, let's try to do some descriptions by ourselves!!!
+
+- Part 1. The main types of semantic constructs ([quick overview](https://github.com/diegosasso/workshop_ISH2023/wiki/Introduction-to-Phenoscript-Language)).
+
+- Part 2. Hands-on activity (feel free to ask for help).
+
+- Part 3. Example of a semantic description of a real organism ([Gryonoides](https://doi.org/10.3897/jhr.87.72931)).
+
+# The following part is optional, but we will show it as a demonstration.
 
 ## Converting Phenoscript to OWL and Markdown 
 
@@ -76,7 +88,7 @@ Note that Phenoscript has the following syntax features. The symbol `:` represen
   phs_file    = os.path.join(current_dir, 'my_description.phs')
   yaml_file   = os.path.join(current_dir, 'phs-config.yaml')
   save_dir    = os.path.join(current_dir, 'output/')
-  save_pref   = 'H_sicardi'
+  save_pref   = 'G_species'
 
   # -----------------------------------------
   # Convert PHS to OWL and XML
@@ -93,15 +105,16 @@ Note that Phenoscript has the following syntax features. The symbol `:` represen
   onto = owlToNLgraph(owl_file)
 
   # Convert NL graph to Markdown
-  taxon = 'Helictopleurus sicardi'
-  file_md = os.path.join(current_dir, 'md', 'H_sicardi.md')
+  taxon = 'Genus species'
+  file_md = os.path.join(current_dir, 'md', 'G_species.md')
   ind0 = onto.search(label = taxon)[0]
-  NLgraphToMarkdown(onto, ind0, file_save = file_md, verbose =False)
+  NLgraphToMarkdown(onto, ind0, file_save = file_md, verbose = False)
 
   ```
 
-5. Open the Markdown file `H_sicardi.md` from the `md` folder in VScode and click Ctrl+Shift+V (Ctrl+Shift+V on macOS). The Markdown will be rendered into a formatted document that looks like this:
+5. Open the Markdown file `G_species.md` from the `md` folder in VScode and click Ctrl+Shift+V (Ctrl+Shift+V on macOS). The Markdown will be rendered into a formatted document that looks like this:
 
-<!-- Helictopleurus sicardi -->
-- [male organism](http://purl.obolibrary.org/obo/UBERON_0003101), [protibia](http://purl.obolibrary.org/obo/AISM_0000067): [black](http://purl.obolibrary.org/obo/PATO_0000317);
-- [male organism](http://purl.obolibrary.org/obo/UBERON_0003101), [pronotum](http://purl.obolibrary.org/obo/AISM_0000059): [convex](http://purl.obolibrary.org/obo/PATO_0001355);
+<!-- Genus species -->
+- [female organism](http://purl.obolibrary.org/obo/UBERON_0003100), [protibia](http://purl.obolibrary.org/obo/AISM_0000067): [black](http://purl.obolibrary.org/obo/PATO_0000317);
+- [female organism](http://purl.obolibrary.org/obo/UBERON_0003100), [pronotum](http://purl.obolibrary.org/obo/AISM_0000059): [convex](http://purl.obolibrary.org/obo/PATO_0001355);
+- [female organism](http://purl.obolibrary.org/obo/UBERON_0003100), [metasoma](http://purl.obolibrary.org/obo/HAO_0000626): [red](http://purl.obolibrary.org/obo/PATO_0000322);
