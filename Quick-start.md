@@ -61,7 +61,7 @@ Note that Phenoscript has the following syntax features. The symbol `:` represen
 2. Make sure the `phs-config.yaml` file is configured as explained [here](https://github.com/diegosasso/workshop_ISH2023/wiki/Configure-Snippets-and-Project). The file `phs-config.yaml` contains all the necessary information for converting the Phenoscript file format PHS into OWL.
 3. In VS Code, go to "File", then "New File" and create a new file called `my_script.py`.
 4. Copy-paste the code from below into the `my_script.py` file. This code reads in the Phenoscript `phs` file, transforms it into XML and OWL formats (the files are stored in the output folder), and then converts the OWL file into annotated natural language description (the file is saved in the md folder).
-
+5. If you have the Python extension installed in your VS Code, then just run the code by clicking on the "play" button ("Run Python file") at the top-right corner of the VS Code console.
   ```py
 
   from phenospy import *
