@@ -1,21 +1,117 @@
 
-The configurations for snippets and your project are store in a file called `phs-config.yaml` which is constantly used by Phenospy. In this file, you specify which ontologies should be used for creating snippets and project metadata.
+The configurations for snippets and your project are stored in a file called `phs-config.yaml` which is constantly used by Phenospy. In this file, you specify which ontologies should be used for creating snippets and project metadata.
 
-Start your descriptions by configuring this file. You may modify the [precooked phs-config.yaml file](https://github.com/sergeitarasov/PhenoScript/tree/main/phenospy_package/phenospy/package-data) according to your requirements.
+Start your descriptions by configuring this file. You may modify the [pre-cooked phs-config.yaml file](https://github.com/sergeitarasov/PhenoScript/blob/main/phenospy_package/phenospy/package-data/phs-config.yaml) according to your requirements.
 
 # Setup  `phs-config.yaml` 
 
-- Open `phs-config.yaml`and indicate the following information:
+- Open `phs-config.yaml` and change the following information:
 
-    - Path to the snippets folder that is used by the VS Code Phenoscript extension. You can find help in the file.
+1. Path to the snippets folder that is used by the VS Code Phenoscript extension.
 
-    - Authors of the project
+First, locate the section indicated below. 
 
-    - A short title for the project
+```yaml
+# ADD CORRECT DIRECTORY
+snippet-dir: /.../.vscode/extensions/tarasov-lab.phenoscript-0.0.12/snippets/
+```
 
-- Next, indicate which ontologies you would like to import terms from by using an absolute path to the local directory or URL.
+Then change to the correct path depending on your own computer. On Windows (your_user_name will depend on your personal information):
 
-- Specify the namespaces for the terms to be imported. Only terms for the specified namapaces will be imported. 
+```yaml
+# ADD CORRECT DIRECTORY
+snippet-dir: C:\Users\your_user_name\.vscode\extensions\tarasov-lab.phenoscript-0.0.14\snippets\
+```
+
+On macOS (your_user_name will depend on your personal information):
+
+```yaml
+# ADD CORRECT DIRECTORY
+snippet-dir: /Users/your_user_name/.vscode/extensions/tarasov-lab.phenoscript-0.0.14/snippets/
+```
+
+2. Authors of the project. Locate the section indicated below and change it to your own personal information. Add as many authors as desired. 
+
+```yaml
+authors:
+  'First1 Last1': https://orcid.org/0000-0001-xxxx-xxxx
+  'First2 Last2': https://orcid.org/0000-0001-xxxx-xxxx
+```
+
+For example:
+
+```yaml
+authors:
+  'Diego Porto': https://orcid.org/0000-0002-1657-9606
+  'Sergei Tarasov': https://orcid.org/0000-0001-5237-2330
+  'Istvan Miko': https://orcid.org/0000-0001-9719-0215
+```
+
+3. A short title for the project. Locate the section indicated below and change it to your own title.
+
+```yaml
+# ADD a short title for your project
+project-title: "My New species"
+```
+
+For example:
+
+```yaml
+# ADD a short title for your project
+project-title: "Nice wasp species"
+```
+
+4. Next, indicate which ontologies you would like to import terms from by using an absolute path to the local directory or URL. Locate the section indicated below and change it in your own file. Add or remove the `#` from the lines as desired.
+
+```yaml
+importOntologies:
+  - https://raw.githubusercontent.com/insect-morphology/aism/master/aism.owl
+  # - https://raw.githubusercontent.com/insect-morphology/colao/master/colao.owl
+  - https://raw.githubusercontent.com/hymao/hao/master/hao.owl
+  - https://raw.githubusercontent.com/pato-ontology/pato/master/pato.owl
+  - https://raw.githubusercontent.com/obophenotype/biological-spatial-ontology/master/bspo.owl
+  - https://raw.githubusercontent.com/evoinfo/cdao/master/cdao.owl
+  - https://raw.githubusercontent.com/information-artifact-ontology/IAO/v2020-12-09/iao.owl
+  - https://raw.githubusercontent.com/oborel/obo-relations/master/ro.owl
+  - https://raw.githubusercontent.com/bio-ontology-research-group/unit-ontology/master/uo.owl
+  - http://camwebb.info/dsw/dsw.owl
+  # - https://raw.githubusercontent.com/sergeitarasov/taxonomy-repo/main/owl/taxonomy-repo.owl                                  
+  - https://raw.githubusercontent.com/sergeitarasov/PhenoScript/main/phenospy_package/phenospy/package-data/phenoscript.owl     
+  - https://raw.githubusercontent.com/BiodiversityOntologies/bco/master/bco.owl                                                 
+  - http://purl.obolibrary.org/obo/uberon/uberon-base.owl                                                                       
+```
+
+5. Specify the namespaces for the terms to be imported. Only terms for the specified namapaces will be imported. Locate the section indicated below and change it in your own file. Add or remove the `#` from the lines as desired.
+
+```yaml
+namespace:
+  default:    http://www.w3.org/2002/07/owl#
+  others:
+    rdfs:     http://www.w3.org/2000/01/rdf-schema#
+    formats:  http://www.geneontology.org/formats/oboInOwl#
+    dc:       http://purl.org/dc/
+    hao:      http://purl.obolibrary.org/obo/HAO_
+    aism:     http://purl.obolibrary.org/obo/AISM_
+    # colao:    http://purl.obolibrary.org/obo/COLAO_
+    bfo:      http://purl.obolibrary.org/obo/BFO_
+    ro:       http://purl.obolibrary.org/obo/RO_
+    obi:      http://purl.obolibrary.org/obo/OBI_
+    ncbi:     http://purl.obolibrary.org/obo/NCBITaxon_
+    iao:      http://purl.obolibrary.org/obo/IAO_
+    bspo:     http://purl.obolibrary.org/obo/BSPO_
+    pato:     http://purl.obolibrary.org/obo/PATO_
+    pato2:    http://purl.obolibrary.org/obo/pato#
+    caro:     http://purl.obolibrary.org/obo/CARO_
+    cdao:     http://purl.obolibrary.org/obo/CDAO_
+    unit:     http://purl.obolibrary.org/obo/UO_
+    dsw:      http://purl.org/dsw/
+    dwc:      http://rs.tdwg.org/dwc/terms/
+    # zoo:      http://zoobank.org/
+    gbif:     https://www.gbif.org/species/
+    phs:      https://github.com/sergeitarasov/PhenoScript/PHS_
+    # uberon:   http://purl.obolibrary.org/obo/UBERON_
+    # obo: http://purl.obolibrary.org/obo/
+```
 
 When the file YAML has been configured, make the snippets for VS Code Phenoscript extension by using Phenospy (see the code below). Snippets will be automatically copied into the extension directory specified in the YAML file. 
 
