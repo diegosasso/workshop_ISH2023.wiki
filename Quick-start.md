@@ -26,13 +26,13 @@ You need to have the [Phenoscipt VS Code extension](https://github.com/diegosass
 
     TRAITS = {
       uberon-female_organism:id-1 > aism-protibia >> pato-black;
-      uberon-female_organism:id-1 > aism-pronotum >> pato-convex;
+      uberon-female_organism:id-1 > aism-mesoscutum >> pato-convex;
       uberon-female_organism:id-1 > hao-metasoma >> pato-red;
     }
   }
   ```
 
-This simple Phenoscript description states that the female labeled 'Genus species' has a black protibia, a convex pronotum, and a red metasoma.
+This simple Phenoscript description states that the female labeled 'Genus species' has a black protibia, a convex mesoscutum, and a red metasoma.
 
 Semantic descriptions can be thought of as graphs with nodes representing phenotype entities and edges representing relationships between them. Below is an example of how this graph can be visualized.
 
