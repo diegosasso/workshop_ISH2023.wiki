@@ -33,3 +33,20 @@ For more advanced users with Python experience who want to convert phenoscripts 
 - Go to "File", then "New File" and create a new file called `my_description.phs`. This will be the file where you will be writing your first semantic species description!
 
 - Then, follow the instructions presented [here](https://github.com/diegosasso/workshop_ISH2023/wiki/Quick-start). Do not worry! We will go through them together!
+
+
+## Content
+
+- [Install Phenoscript](https://github.com/diegosasso/workshop_ISH2023/wiki/Configure-Phenoscript-VS-Code)
+
+- [Install Phenospy](https://github.com/diegosasso/workshop_ISH2023/wiki/Install-Phenospy)
+
+- [Configure snippets](https://github.com/diegosasso/workshop_ISH2023/wiki/Configure-Snippets-and-Project)
+
+- [About Semantic Descriptions](https://github.com/diegosasso/workshop_ISH2023/wiki/General-Concept)
+
+- [Intro to Phenoscript Language](https://github.com/diegosasso/workshop_ISH2023/wiki/Introduction-to-Phenoscript-Language)
+
+- [Quick Start](https://github.com/diegosasso/workshop_ISH2023/wiki/Quick-start)
+
+- [Issues](https://github.com/diegosasso/workshop_ISH2023/wiki/Issues)
