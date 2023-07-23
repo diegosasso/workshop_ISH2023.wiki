@@ -26,7 +26,7 @@ You need to have the [Phenoscipt VS Code extension](https://github.com/diegosass
 
     TRAITS = {
       uberon-female_organism:id-1 > aism-protibia >> pato-black;
-      uberon-female_organism:id-1 > aism-mesoscutum >> pato-convex;
+      uberon-female_organism:id-1 > hao-mesoscutum >> pato-convex;
       uberon-female_organism:id-1 > hao-metasoma >> pato-red;
     }
   }
@@ -41,7 +41,7 @@ graph LR
 
     A(uberon-female_organism:id-1) -- .rdfs-label --> B(<font color=black>Genus species)
     A(uberon-female_organism:id-1) -- .has_part --> C1(aism-protibia)
-    A(uberon-female_organism:id-1) -- .has_part --> C2(aism-pronotum)
+    A(uberon-female_organism:id-1) -- .has_part --> C2(hao-mesoscutum)
     A(uberon-female_organism:id-1) -- .has_part --> C3(hao-metasoma)
     C1 -- .bearer_of -->  D1(pato-black)
     C2 -- .bearer_of -->  D2(pato-convex)
@@ -116,5 +116,5 @@ Note that Phenoscript has the following syntax features. The symbol `:` represen
 
 <!-- Genus species -->
 - [female organism](http://purl.obolibrary.org/obo/UBERON_0003100), [protibia](http://purl.obolibrary.org/obo/AISM_0000067): [black](http://purl.obolibrary.org/obo/PATO_0000317);
-- [female organism](http://purl.obolibrary.org/obo/UBERON_0003100), [pronotum](http://purl.obolibrary.org/obo/AISM_0000059): [convex](http://purl.obolibrary.org/obo/PATO_0001355);
+- [female organism](http://purl.obolibrary.org/obo/UBERON_0003100), [mesoscutum](http://purl.obolibrary.org/obo/HAO_0000575): [convex](http://purl.obolibrary.org/obo/PATO_0001355);
 - [female organism](http://purl.obolibrary.org/obo/UBERON_0003100), [metasoma](http://purl.obolibrary.org/obo/HAO_0000626): [red](http://purl.obolibrary.org/obo/PATO_0000322);
