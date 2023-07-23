@@ -73,7 +73,7 @@ Note that Phenoscript has the following syntax features. The symbol `:` represen
   # -----------------------------------------
   # ARGUMENTS
   # -----------------------------------------
-  phs_file    = os.path.join(current_dir, 'my_sicardi.phs')
+  phs_file    = os.path.join(current_dir, 'my_description.phs')
   yaml_file   = os.path.join(current_dir, 'phs-config.yaml')
   save_dir    = os.path.join(current_dir, 'output/')
   save_pref   = 'H_sicardi'
