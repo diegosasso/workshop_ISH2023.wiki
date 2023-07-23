@@ -120,6 +120,10 @@ When the file YAML has been configured, make the snippets for VS Code Phenoscrip
 
 # Make snippets using Phenospy
 
+1. In VS Code, go to "File", then "New File" and create a new file called `make_snippets.py`.
+4. Copy-paste the code from below into the `make_snippets.py` file. 
+5. If you have the Python extension installed in your VS Code, then just run the code by clicking on the "play" button ("Run Python file") at the top-right corner of the VS Code console.
+
 ```py
 
 from phenospy import *
@@ -134,7 +138,7 @@ make_vscodeSnips(yaml_file)
 
 Once you begin typing the first letters of an ontological entity, VS Code will automatically show you the math terms that were imported as snippets from the designated ontologies.  It is only necessary to select the appropriate term.
 
-Moreover, Phenoscript extension provides some built-in snippets that can be used to write code more quickly:
+Moreover, the Phenoscript extension provides some built-in snippets that can be used to write code more quickly:
 
 - Upon typing `tmp`, you will find some code snippets for certain types of traits that require complex semantic statements.
 
