@@ -21,7 +21,7 @@ Aliases can be customized by the user. The instructions will follow.
 
 ## Code Blocks
 
-Phenoscript requires semantic statements to be declared within OTU (Operational Taxonomic Unit) code blocks. As a general rule, an OTU block corresponds to a particular species or specimen. There are two sublocks in each OTU block. A sublock DATA contains statements regarding metadata for an OTU. Statements about traits are included in the sublock TRAITS. Curly braces are used to define blocks and subblocks. There can be multiple OTU blocks in a Phenoscript file. To insert use snippet `tmp insert OTU`.
+Phenoscript requires semantic statements to be declared within OTU (Operational Taxonomic Unit) code blocks. As a general rule, an OTU block corresponds to a particular species or specimen. There are two sub-locks in each OTU block. A sub-block DATA contains statements regarding metadata for an OTU. Statements about traits are included in the sub-block TRAITS. Curly braces are used to define blocks and subblocks. There can be multiple OTU blocks in a Phenoscript file. To insert use snippet `tmp insert OTU`.
 
 ```py
 # this is a comment
@@ -46,9 +46,9 @@ N .E N .E;
 
 There are three types of nodes: **class nodes**, **numerical nodes**, and **string nodes**.
 
-- **Class nodes.** The class nodes correspond to the ontology classes. A class node is created by selecting the appropriate term from the snippets marked with (C), which indicates it is an ontology class. Creating a node  in Phenoscript with the a snippet of a particular class X will result in an individual belonging to that class X.
+- **Class nodes.** The class nodes correspond to the ontology classes. A class node is created by selecting the appropriate term from the snippets marked with (C), which indicates it is an ontology class. Creating a node in Phenoscript with the snippet of a particular class X will result in an individual belonging to that class X.
 
-- **Numerical nodes.** There are two subtypes of numerical nodes: integers and reals. These nodes have different usage. As an example, integers are used to indicate the number of digits, while reals are used to indicate length and other real-valued entities.
+- **Numerical nodes.** There are two subtypes of numerical nodes: integers and reals. These nodes have different uses. As an example, integers are used to indicate the number of digits, while reals are used to indicate length and other real-valued entities.
 
   - **Integer node** is identified by specifying an integer value (e.g., 2).
   - **Real node** is identified by specifying a decimal number (e.g., 2.0). 
@@ -64,11 +64,11 @@ There are three types of nodes: **class nodes**, **numerical nodes**, and **stri
 
 OTU = {
   DATA = {
-    uberon-male_organism:id-1 .rdfs-label 'Helictopleurus sicardi';
+    uberon-female_organism:id-1 .rdfs-label 'Genus species';
   }
 
   TRAITS = {
-    uberon-male_organism:id-1 >> pato-length .iao-is_quality_measured_as 
+    uberon-female_organism:id-1 >> pato-length .iao-is_quality_measured_as 
       iao-measurement_datum:md-92e99a .iao-has_measurement_unit_label unit-millimeter;
 		  
     iao-measurement_datum:md-92e99a .iao-has_measurement_value 2.0;
@@ -76,13 +76,13 @@ OTU = {
 }
   ```
 
-All nodes in this example are class nodes except 'Helictopleurus sicardi' (string node) and '2.0' (real node). Here is the semantic graph:
+All nodes in this example are class nodes except 'Genus species' (string node) and '2.0' (real node). Here is the semantic graph:
 
   ```mermaid
   graph LR
 
-      A(uberon-male_organism:id-1) -- .rdfs-label --> B(<font color=black>Helictopleurus sicardi)
-      A(uberon-male_organism:id-1) -- .bearer_of --> C(pato-length)
+      A(uberon-female_organism:id-1) -- .rdfs-label --> B(<font color=black>Genus species)
+      A(uberon-female_organism:id-1) -- .bearer_of --> C(pato-length)
       C(pato-length) -- .iao-is_quality_measured_as --> C1(measurement_datum:md-92e99a)
       C1(measurement_datum:md-92e99a) -- .iao-has_measurement_unit_label --> Un(unit-millimeter)
       C1(measurement_datum:md-92e99a) -- .iao-has_measurement_value --> Val(2.0)
@@ -104,7 +104,7 @@ All nodes in this example are class nodes except 'Helictopleurus sicardi' (strin
 
 ## Edges: `.E`
 
-Edges correspond to **object properties (OP)**, **data properties (DP)**, and **annotation properties (AP)** in ontology. VSCode Snippets indicate edge type as (OP), (DP), or (AP) respectively. 
+Edges correspond to **object properties (OP)**, **data properties (DP)**, and **annotation properties (AP)** in the ontology. VSCode Snippets indicate edge type as (OP), (DP), or (AP) respectively. 
 
 Due to the fact that Phenoscript does not check whether the edge type has been used correctly, the user should be vigilant in using them. For instance: 
 - **OP edge** can only link class nodes with other class nodes. 
@@ -121,11 +121,11 @@ Note, the OP and DP edges are those that will be used when reasoning about ontol
 
 OTU = {
   DATA = {
-    uberon-male_organism:id-1 .rdfs-label 'Helictopleurus sicardi';
+    uberon-female_organism:id-1 .rdfs-label 'Genus species';
   }
 
   TRAITS = {
-    uberon-male_organism:id-1 >> pato-length .iao-is_quality_measured_as 
+    uberon-female_organism:id-1 >> pato-length .iao-is_quality_measured_as 
       iao-measurement_datum:md-92e99a .iao-has_measurement_unit_label unit-millimeter;
 		  
     iao-measurement_datum:md-92e99a .iao-has_measurement_value 2.0;
@@ -133,13 +133,13 @@ OTU = {
 }
   ```
 
-In this example all edges are OPs except '.rdfs-label' (AP) and '.iao-has_measurement_value' (DP). Here is the semantic graph:
+In this example, all edges are OPs except '.rdfs-label' (AP) and '.iao-has_measurement_value' (DP). Here is the semantic graph:
 
   ```mermaid
   graph LR
 
-      A(uberon-male_organism:id-1) -- .rdfs-label --> B(<font color=black>Helictopleurus sicardi)
-      A(uberon-male_organism:id-1) -- .bearer_of --> C(pato-length)
+      A(uberon-female_organism:id-1) -- .rdfs-label --> B(<font color=black>Genus species)
+      A(uberon-female_organism:id-1) -- .bearer_of --> C(pato-length)
       C(pato-length) -- .iao-is_quality_measured_as --> C1(measurement_datum:md-92e99a)
       C1(measurement_datum:md-92e99a) -- .iao-has_measurement_unit_label --> Un(unit-millimeter)
       C1(measurement_datum:md-92e99a) -- .iao-has_measurement_value --> Val(2.0)
@@ -176,11 +176,11 @@ A node list enables a node to be linked with multiple nodes by using compact not
 
 OTU = {
   DATA = {
-    uberon-male_organism:id-1 .rdfs-label 'Helictopleurus sicardi';
+    uberon-female_organism:id-1 .rdfs-label 'Genus species';
   }
 
   TRAITS = {
-    uberon-male_organism:id-1 > (aism-protibia, aism-mesotibia) >> pato-red; 
+    uberon-female_organism:id-1 > (aism-protibia, aism-mesotibia) >> pato-red; 
    }
 }
 
@@ -191,9 +191,9 @@ This example translates into graph as:
   ```mermaid
   graph LR
 
-      A(uberon-male_organism:id-1) -- .rdfs-label --> B(<font color=black>Helictopleurus sicardi)
-      A(uberon-male_organism:id-1) -- .has_part --> C(aism-protibia)
-      A(uberon-male_organism:id-1) -- .has_part --> C1(aism-mesotibia)
+      A(uberon-female_organism:id-1) -- .rdfs-label --> B(<font color=black>Genus species)
+      A(uberon-female_organism:id-1) -- .has_part --> C(aism-protibia)
+      A(uberon-female_organism:id-1) -- .has_part --> C1(aism-mesotibia)
       C(aism-protibia) -- .bearer_of --> R(pato-red)
       C1(aism-mesotibia) -- .bearer_of --> R(pato-red)
 
@@ -228,11 +228,11 @@ It is unclear how useful this construct will be and whether it will be used freq
 
 OTU = {
   DATA = {
-    uberon-male_organism:id-1 .rdfs-label 'Helictopleurus sicardi';
+    uberon-female_organism:id-1 .rdfs-label 'Genus species';
   }
 
   TRAITS = {
-    uberon-male_organism:id-1 > (aism-protibia > aism-cuticular_seta); 
+    uberon-female_organism:id-1 > (aism-protibia > aism-cuticular_seta); 
     }
 }
 
@@ -243,9 +243,9 @@ This example translates into graph as:
   ```mermaid
   graph LR
 
-      A(uberon-male_organism:id-1) -- .rdfs-label --> B(<font color=black>Helictopleurus sicardi)
-      A(uberon-male_organism:id-1) -- .has_part --> C(aism-protibia)
-      A(uberon-male_organism:id-1) -- .has_part --> C1(aism-cuticular_seta)
+      A(uberon-female_organism:id-1) -- .rdfs-label --> B(<font color=black>Genus species)
+      A(uberon-female_organism:id-1) -- .has_part --> C(aism-protibia)
+      A(uberon-female_organism:id-1) -- .has_part --> C1(aism-cuticular_seta)
       C(aism-protibia) -- .has_part --> C1(aism-cuticular_seta)
 
       linkStyle default stroke:#0077be
@@ -278,11 +278,11 @@ Note, only certain edges can be used with `!` since many negations may have no o
 
 OTU = {
   DATA = {
-    uberon-male_organism:id-1 .rdfs-label 'Helictopleurus sicardi';
+    uberon-female_organism:id-1 .rdfs-label 'Genus species';
   }
 
   TRAITS = {
-    uberon-male_organism:id-1 !> aism-protibia; 
+    uberon-female_organism:id-1 !> aism-protibia; 
     }
 }
 
@@ -293,7 +293,7 @@ This example means that protibia are absent. Its semantic graph is:
   ```mermaid
   graph LR
 
-      A("uberon-male_organism:id-1<br>AND<br>NOT (has_part SOME aism-protibia)") -- .rdfs-label --> B(<font color=black>Helictopleurus sicardi)
+      A("uberon-female_organism:id-1<br>AND<br>NOT (has_part SOME aism-protibia)") -- .rdfs-label --> B(<font color=black>Genus species)
 
       linkStyle default stroke:#0077be
       linkStyle 0 stroke:orange
@@ -329,11 +329,11 @@ Any alphanumeric expression can be used as a tag. Instead of constantly creating
 
 OTU = {
     DATA = {
-      uberon-male_organism:id-1 .rdfs-label 'Helictopleurus sicardi';
+      uberon-female_organism:id-1 .rdfs-label 'Genus species';
     }
 
     TRAITS = {
-      uberon-male_organism:id-1 > aism-protibia; 
+      uberon-female_organism:id-1 > aism-protibia; 
     }
 }
 
@@ -342,8 +342,8 @@ OTU = {
   ```mermaid
   graph LR
 
-      A("uberon-male_organism:id-1") -- .rdfs-label --> B(<font color=black>Helictopleurus sicardi)
-      A("uberon-male_organism:id-1") -- .has_part --> C(aism-protibia)
+      A("uberon-female_organism:id-1") -- .rdfs-label --> B(<font color=black>Genus species)
+      A("uberon-female_organism:id-1") -- .has_part --> C(aism-protibia)
 
       linkStyle default stroke:#0077be
       linkStyle 0 stroke:orange
@@ -360,11 +360,11 @@ OTU = {
 
 OTU = {
     DATA = {
-      uberon-male_organism .rdfs-label 'Helictopleurus sicardi';
+      uberon-female_organism .rdfs-label 'Genus species';
     }
 
     TRAITS = {
-      uberon-male_organism > aism-protibia; 
+      uberon-female_organism > aism-protibia; 
     }
 }
 
@@ -373,8 +373,8 @@ OTU = {
   ```mermaid
   graph LR
 
-      A("uberon-male_organism") -- .rdfs-label --> B(<font color=black>Helictopleurus sicardi)
-      D("uberon-male_organism") -- .has_part --> C(aism-protibia)
+      A("uberon-female_organism") -- .rdfs-label --> B(<font color=black>Genus species)
+      D("uberon-female_organism") -- .has_part --> C(aism-protibia)
 
       linkStyle default stroke:#0077be
       linkStyle 0 stroke:orange
@@ -408,26 +408,26 @@ The available commands:
 
   OTU = {
       DATA = {
-        uberon-male_organism:id-1[linksTraits = True] .rdfs-label 'Helictopleurus sicardi';
+        uberon-female_organism:id-1[linksTraits = True] .rdfs-label 'Genus species';
       }
 
       TRAITS = {
-        uberon-male_organism:id-1 > aism-protibia >> pato-red; 
+        uberon-female_organism:id-1 > aism-protibia >> pato-red; 
       }
   }
 
     ```
 
-  The semantic graph is below (the self-loop via *has_trait* for *uberon-male_organism:id-1* is not shown dur to rendering problem on github).
+  The semantic graph is below (the self-loop via *has_trait* for *uberon-female_organism:id-1* is not shown dur to rendering problem on github).
 
     ```mermaid
     graph LR
 
-        A(uberon-male_organism:id-1) -- .rdfs-label --> B(<font color=black>Helictopleurus sicardi)
-        A(uberon-male_organism:id-1) -- .has_part --> C(aism-protibia)
+        A(uberon-female_organism:id-1) -- .rdfs-label --> B(<font color=black>Genus species)
+        A(uberon-female_organism:id-1) -- .has_part --> C(aism-protibia)
         C(aism-protibia) -- .bearer_of --> R(pato-red)
-        A(uberon-male_organism:id-1) -- .has_trait --> C(aism-protibia)
-        A(uberon-male_organism:id-1) -- .has_trait --> R(pato-red)
+        A(uberon-female_organism:id-1) -- .has_trait --> C(aism-protibia)
+        A(uberon-female_organism:id-1) -- .has_trait --> R(pato-red)
         
 
         linkStyle default stroke:#0077be
@@ -454,42 +454,42 @@ The available commands:
   # first OTU
   OTU = {
       DATA = {
-        uberon-male_organism:id-1[linksTraits = True] .rdfs-label 'Helictopleurus sicardi';
+        uberon-female_organism:id-1[linksTraits = True] .rdfs-label 'Genus species 1';
       }
 
       TRAITS = {
-        uberon-male_organism:id-1 > aism-protibia >> pato-length:id-1L |>| pato-length:id-2L[exclude = True]; 
+        uberon-female_organism:id-1 > aism-protibia >> pato-length:id-1L |>| pato-length:id-2L[exclude = True]; 
       }
   }
 
   # second OTU
   OTU = {
       DATA = {
-        uberon-male_organism:id-2[linksTraits = True] .rdfs-label 'Helictopleurus quadripunctatus';
+        uberon-female_organism:id-2[linksTraits = True] .rdfs-label 'Genus species 2';
       }
 
       TRAITS = {
-        uberon-male_organism:id-2 > aism-protibia >> pato-length:id-2L |<| pato-length:id-1L[exclude = True];
+        uberon-female_organism:id-2 > aism-protibia >> pato-length:id-2L |<| pato-length:id-1L[exclude = True];
       }
   }
 
     ```
 
-  The individuals *pato-length:id-1L* and *pato-length:id-1L* belong to different specimens and, thereby, [has_trait](https://github.com/sergeitarasov/PhenoScript/PHS_0000017) annotation should not link: (i) *uberon-male_organism:id-1* with *pato-length:id-2L*, and (ii) *uberon-male_organism:id-2* with *pato-length:id-1L* . This is indicated by `[exclude = True]`. 
+  The individuals *pato-length:id-1L* and *pato-length:id-1L* belong to different specimens and, thereby, [has_trait](https://github.com/sergeitarasov/PhenoScript/PHS_0000017) annotation should not link: (i) *uberon-female_organism:id-1* with *pato-length:id-2L*, and (ii) *uberon-female_organism:id-2* with *pato-length:id-1L* . This is indicated by `[exclude = True]`. 
   
-  For the descriptions above, the sematic graph where .has_trait links are omitted for vizualizations is: 
+  For the descriptions above, the semantic graph where .has_trait links are omitted for visualization is: 
 
     ```mermaid
     graph LR
 
-        A(uberon-male_organism:id-1) -- .rdfs-label --> B(<font color=black>H. sicardi)
-        A(uberon-male_organism:id-1) -- .has_part --> C(aism-protibia)
+        A(uberon-female_organism:id-1) -- .rdfs-label --> B(<font color=black>G. species 1)
+        A(uberon-female_organism:id-1) -- .has_part --> C(aism-protibia)
         C(aism-protibia) -- .bearer_of --> L1(pato-length:id-1L)
         L1(pato-length:id-1L) -- increased_in_magnitude_relative_to --> L2(pato-length:id-2L)
-        A2(uberon-male_organism:id-2) -- .rdfs-label --> B2(<font color=black>H. quadripunctatus)
+        A2(uberon-female_organism:id-2) -- .rdfs-label --> B2(<font color=black>G. species 2)
         C2(aism-protibia) -- .bearer_of --> L2(pato-length:id-2L)
         L2(pato-length:id-2L)  -- decreased_in_magnitude_relative_to --> L1(pato-length:id-1L)
-        A2(uberon-male_organism:id-2) -- .has_part --> C2(aism-protibia)
+        A2(uberon-female_organism:id-2) -- .has_part --> C2(aism-protibia)
 
 
         linkStyle default stroke:#0077be
@@ -504,12 +504,12 @@ The available commands:
     ```mermaid
     graph LR
 
-        A(uberon-male_organism:id-1) -- .rdfs-label --> B(<font color=black>H. sicardi)
-        A(uberon-male_organism:id-1) -- .has_trait --> C(aism-protibia)
-        A(uberon-male_organism:id-1) -- .has_trait --> L1(pato-length:id-1L)
-        A2(uberon-male_organism:id-2) -- .rdfs-label --> B2(<font color=black>H. quadripunctatus)
-        A2(uberon-male_organism:id-2) -- .has_trait --> L2(pato-length:id-2L)
-        A2(uberon-male_organism:id-2) -- .has_trait --> C2(aism-protibia)
+        A(uberon-female_organism:id-1) -- .rdfs-label --> B(<font color=black>G. species 1)
+        A(uberon-female_organism:id-1) -- .has_trait --> C(aism-protibia)
+        A(uberon-female_organism:id-1) -- .has_trait --> L1(pato-length:id-1L)
+        A2(uberon-female_organism:id-2) -- .rdfs-label --> B2(<font color=black>G. species 2)
+        A2(uberon-female_organism:id-2) -- .has_trait --> L2(pato-length:id-2L)
+        A2(uberon-female_organism:id-2) -- .has_trait --> C2(aism-protibia)
 
 
         linkStyle default stroke:#0077be
@@ -543,7 +543,7 @@ The available commands:
   # Version 1:
   OTU = {
       DATA = {
-        uberon-male_organism[this = True] .rdfs-label 'Helictopleurus sicardi';
+        uberon-female_organism[this = True] .rdfs-label 'Genus species';
       }
 
       TRAITS = {
@@ -554,11 +554,11 @@ The available commands:
   # Version 2:
   OTU = {
       DATA = {
-        uberon-male_organism:id-1 .rdfs-label 'Helictopleurus sicardi';
+        uberon-female_organism:id-1 .rdfs-label 'Genus species';
       }
 
       TRAITS = {
-        uberon-male_organism:id-1 > aism-protibia >> pato-red; 
+        uberon-female_organism:id-1 > aism-protibia >> pato-red; 
       }
   }
 
@@ -571,7 +571,7 @@ The available commands:
 
   <details>
 
-  The code below places the individual *uberon-male_organism* in two classes: uberon-male_organism and dwc-Organism.
+  The code below places the individual *uberon-female_organism* in two classes: uberon-female_organism and dwc-Organism.
 
     <summary><b><i>:mag: Example: Click to Expand</b></i></summary>
     
@@ -580,7 +580,7 @@ The available commands:
 
   OTU = {
       DATA = {
-        uberon-male_organism[cls = 'dwc-Organism', this = True] .rdfs-label 'Helictopleurus sicardi';
+        uberon-female_organism[cls = 'dwc-Organism', this = True] .rdfs-label 'Genus species';
       }
 
       TRAITS = {
@@ -593,8 +593,8 @@ The available commands:
     ```mermaid
     graph LR
 
-        A("uberon-male_organism<br>AND<br>dwc-Organism") -- .rdfs-label --> B(<font color=black>Helictopleurus sicardi)
-        A("uberon-male_organism<br>AND<br>dwc-Organism") -- .has_part --> C(aism-protibia)
+        A("uberon-female_organism<br>AND<br>dwc-Organism") -- .rdfs-label --> B(<font color=black>Genus species)
+        A("uberon-female_organism<br>AND<br>dwc-Organism") -- .has_part --> C(aism-protibia)
 
         linkStyle default stroke:#0077be
         linkStyle 0 stroke:orange
@@ -604,6 +604,4 @@ The available commands:
 
 
   </details>
-
-
-
+  
