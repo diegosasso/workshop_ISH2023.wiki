@@ -120,3 +120,5 @@ This part is optional, but we will show it as a demonstration.
 - Part 3. Save your .PHS files and drop them in this [folder](https://drive.google.com/drive/folders/15vURy9EXTJrtOQlpi0h46p2GGNtdDMYh)
 
 - Example of a semantic description of a real organism ([Gryonoides](https://doi.org/10.3897/jhr.87.72931)).
+
+- Templates with examples of different types of semantic statements can be found [here](https://github.com/diegosasso/workshop_ISH2023/blob/main/templates/semantic_statements_model.phs).
