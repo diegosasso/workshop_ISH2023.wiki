@@ -57,17 +57,9 @@ Note that Phenoscript has the following syntax features. The symbol `:` represen
 
 [Introduction to Phenoscript](https://github.com/diegosasso/workshop_ISH2023/wiki/Introduction-to-Phenoscript-Language) provides detailed descriptions of the language's rules.
 
-# Now, let's try to do some descriptions by ourselves!!!
-
-- Part 1. The main types of semantic constructs ([quick overview](https://github.com/diegosasso/workshop_ISH2023/wiki/Introduction-to-Phenoscript-Language)).
-
-- Part 2. Hands-on activity (feel free to ask for help).
-
-- Part 3. Example of a semantic description of a real organism ([Gryonoides](https://doi.org/10.3897/jhr.87.72931)).
-
-# The following part is optional, but we will show it as a demonstration.
-
 ## Converting Phenoscript to OWL and Markdown 
+
+This part is optional, but we will show it as a demonstration.
 
 1. In your `workshop_ish2023` folder, create two subfolders `output` and `md`.
 2. Make sure the `phs-config.yaml` file is configured as explained [here](https://github.com/diegosasso/workshop_ISH2023/wiki/Configure-Snippets-and-Project). The file `phs-config.yaml` contains all the necessary information for converting the Phenoscript file format PHS into OWL.
@@ -118,3 +110,11 @@ Note that Phenoscript has the following syntax features. The symbol `:` represen
 - [female organism](http://purl.obolibrary.org/obo/UBERON_0003100), [protibia](http://purl.obolibrary.org/obo/AISM_0000067): [black](http://purl.obolibrary.org/obo/PATO_0000317);
 - [female organism](http://purl.obolibrary.org/obo/UBERON_0003100), [mesoscutum](http://purl.obolibrary.org/obo/HAO_0000575): [convex](http://purl.obolibrary.org/obo/PATO_0001355);
 - [female organism](http://purl.obolibrary.org/obo/UBERON_0003100), [metasoma](http://purl.obolibrary.org/obo/HAO_0000626): [red](http://purl.obolibrary.org/obo/PATO_0000322);
+
+# Now, let's try to do some descriptions by ourselves!!!
+
+- Part 1. The main types of semantic constructs ([quick overview](https://github.com/diegosasso/workshop_ISH2023/wiki/Introduction-to-Phenoscript-Language)).
+
+- Part 2. Hands-on activity (feel free to ask for help).
+
+- Part 3. Example of a semantic description of a real organism ([Gryonoides](https://doi.org/10.3897/jhr.87.72931)).
