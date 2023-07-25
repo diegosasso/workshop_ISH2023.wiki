@@ -20,14 +20,14 @@ Then change to the correct path depending on your own computer. On Windows (your
 
 ```yaml
 # ADD CORRECT DIRECTORY
-snippet-dir: C:\Users\your_user_name\.vscode\extensions\tarasov-lab.phenoscript-0.0.14\snippets\
+snippet-dir: C:\Users\your_user_name\.vscode\extensions\tarasov-lab.phenoscript-0.0.16\snippets\
 ```
 
 On macOS (your_user_name will depend on your personal information):
 
 ```yaml
 # ADD CORRECT DIRECTORY
-snippet-dir: /Users/your_user_name/.vscode/extensions/tarasov-lab.phenoscript-0.0.14/snippets/
+snippet-dir: /Users/your_user_name/.vscode/extensions/tarasov-lab.phenoscript-0.0.16/snippets/
 ```
 
 2. Authors of the project. Locate the section indicated below and change it to your own personal information. Add as many authors as desired. 
