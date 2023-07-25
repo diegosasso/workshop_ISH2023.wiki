@@ -7,7 +7,7 @@
 # An introduction to computable phenotype descriptions of Hymenoptera
 
 
-## Workshop schedule
+## Workshop Schedule
 
 * 15:30 - 15:45: Self-introductions.
 * 15:45 - 16:15: Talk. Introduction to Ontologies, Phenoscript, and semantic descriptions.
@@ -59,3 +59,9 @@ For more advanced users with Python experience who want to convert phenoscripts 
 - [Quick Start](https://github.com/diegosasso/workshop_ISH2023/wiki/Quick-start)
 
 - [Issues](https://github.com/diegosasso/workshop_ISH2023/wiki/Issues)
+
+# Funding and Sponsorship
+
+- Academy of Finland (grants: 346294 and 339576)
+
+- International Society of Hymenopterists
