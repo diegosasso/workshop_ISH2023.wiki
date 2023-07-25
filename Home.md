@@ -6,6 +6,15 @@
 
 # An introduction to computable phenotype descriptions of Hymenoptera
 
+
+## Workshop schedule
+
+* 15:30 - 15:45: Self-introductions.
+* 15:45 - 16:15: Talk. Introduction to Ontologies, Phenoscript, and semantic descriptions.
+* 16:15 - 16:30: Quick demonstration of the workflow using Phenoscript.
+* 16:30 - 17:30: Hands-on activity. Writing your own semantic descriptions with Phenoscript.
+* 17:30 - 17:45: Questions and feedback.
+
 ## Getting ready for the workshop
 
 - First, you need to install a few software and packages.
