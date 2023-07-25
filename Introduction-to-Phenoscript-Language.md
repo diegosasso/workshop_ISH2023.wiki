@@ -27,7 +27,7 @@ Phenoscript requires semantic statements to be declared within OTU (Operational 
 # this is a comment
 OTU = { # OTU block
   DATA = {} # DATA subblock
-  TRAITS = {} # TRIATS subblock
+  TRAITS = {} # TRAITS subblock
 }
 ```
 
