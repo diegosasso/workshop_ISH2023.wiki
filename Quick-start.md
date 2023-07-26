@@ -113,6 +113,30 @@ This part is optional, but we will show it as a demonstration.
 
 # Now, let's try to do some descriptions by ourselves!!!
 
+- You can use the template below as a quick-start:
+
+  ```py
+  OTU = {
+
+    DATA = {
+
+          cdao-TU:id-4f03cd .iao-denotes uberon-female_organism:id-2c5eb8[linksTraits = True, this = True, cls = 'dwc-Organism'] .rdfs-label 'org_my_hym_species';
+          cdao-TU:id-4f03cd .rdfs-label 'otu_my_hym_species';
+          cdao-TU:id-4f03cd .iao-denotes gbif-Bombus;
+
+    }
+
+    TRAITS = {
+
+      this > aism-protibia >> pato-black;
+      this > hao-mesoscutum >> pato-convex;
+      this > hao-metasoma >> pato-red;
+
+    }
+
+  }
+  ```
+
 - Part 1. The main types of semantic constructs ([quick overview](https://github.com/diegosasso/workshop_ISH2023/wiki/Introduction-to-Phenoscript-Language)).
 
 - Part 2. Hands-on activity (feel free to ask for help).
