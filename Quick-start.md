@@ -57,6 +57,41 @@ Note that Phenoscript has the following syntax features. The symbol `:` represen
 
 [Introduction to Phenoscript](https://github.com/diegosasso/workshop_ISH2023/wiki/Introduction-to-Phenoscript-Language) provides detailed descriptions of the language's rules.
 
+
+# Now, let's try to do some descriptions by ourselves!!!
+
+- You can use the template below as a quick-start:
+
+```py
+
+OTU = {
+
+  DATA = {
+
+    # Remove hashs and change if desired.
+    # The metadata below uses information from additional sources such as Darwin Core and GBIF, and ontologies such as the 'Comparative Data Analysis Ontology' (CDAO) and 'Information Artifacts Ontology' (IAO).
+
+    uberon-female_organism:id-2c5eb8[linksTraits = True, this = True, cls = 'dwc-Organism'] .rdfs-label 'org_Gryonoides_brasiliensis';
+    uberon-female_organism:id-2c5eb8 .dwc-Catalog_Number 'XXXXXX';
+    uberon-female_organism:id-2c5eb8 .iao-denotes cdao-TU .iao-denotes taxrank-species:id-6aba72;
+    taxrank-species:id-6aba72 .dwc-Taxon_ID_TaxonID 'https://www.gbif.org/species/11754664';
+    taxrank-species:id-6aba72 .rdfs-label 'Gryonoides brasiliensis';
+
+
+  }
+
+  TRAITS = {
+
+    this > aism-protibia >> pato-black;
+    this > hao-mesoscutum >> pato-convex;
+    this > hao-metasoma >> pato-red;
+
+  }
+
+}
+
+```
+
 ## Converting Phenoscript to OWL and Markdown 
 
 This part is optional, but we will show it as a demonstration.
@@ -66,43 +101,61 @@ This part is optional, but we will show it as a demonstration.
 3. In VS Code, go to "File", then "New File" and create a new file called `my_script.py`.
 4. Copy-paste the code from below into the `my_script.py` file. This code reads in the Phenoscript `phs` file, transforms it into XML and OWL formats (the files are stored in the output folder), and then converts the OWL file into annotated natural language description (the file is saved in the md folder).
 5. If you have the Python extension installed in your VS Code, then just run the code by clicking on the "play" button ("Run Python file") at the top-right corner of the VS Code console.
-  ```py
 
-  from phenospy import *
-  import os
+```py
 
-  # Get the current directory
-  current_dir = os.getcwd()
+from phenospy import *
+import os
 
-  # -----------------------------------------
-  # ARGUMENTS
-  # -----------------------------------------
-  phs_file    = os.path.join(current_dir, 'my_description.phs')
-  yaml_file   = os.path.join(current_dir, 'phs-config.yaml')
-  save_dir    = os.path.join(current_dir, 'output/')
-  save_pref   = 'G_species'
+# Get the current directory
+current_dir = '/YOUR_DIR/workshop_ish2023'
 
-  # -----------------------------------------
-  # Convert PHS to OWL and XML
-  # -----------------------------------------
-  phsToOWL(phs_file, yaml_file, save_dir, save_pref)
+# -----------------------------------------
+# ARGUMENTS
+# -----------------------------------------
+phs_file    = os.path.join(current_dir, 'my_description.phs')
+yaml_file   = os.path.join(current_dir, 'phs-config.yaml')
+save_dir    = os.path.join(current_dir, 'output/')
+save_pref   = 'Gryo_species'
 
-  # -----------------------------------------
-  # OWL to Markdown
-  # -----------------------------------------
-  # get owl file
-  owl_file = os.path.join(save_dir, save_pref + '.owl')
+# -----------------------------------------
+# Convert PHS to OWL and XML
+# -----------------------------------------
+phsToOWL(phs_file, yaml_file, save_dir, save_pref)
 
-  # Make NL graph
-  onto = owlToNLgraph(owl_file)
+# -----------------------------------------
+# OWL to Markdown
+# -----------------------------------------
+# get owl file
+owl_file = os.path.join(save_dir, save_pref + '.owl')
 
-  # Convert NL graph to Markdown
-  taxon = 'Genus species'
-  file_md = os.path.join(current_dir, 'md', 'G_species.md')
-  ind0 = onto.search(label = taxon)[0]
-  NLgraphToMarkdown(onto, ind0, file_save = file_md, verbose = False)
+# Make NL graph
+onto = owlToNLgraph(owl_file)
 
-  ```
+# Convert NL graph to Markdown
+taxon = 'org_Gryonoides_brasiliensis'
+file_md = os.path.join(current_dir, 'md', 'Gryo_species.md')
+ind0 = onto.search(label = taxon)[0]
+md = NLgraphToMarkdown(onto, ind0, file_save = file_md, verbose =True)
+
+
+# -----------------------------------------
+# Save Markdown to HTML
+# -----------------------------------------
+
+import markdown
+
+# helper funciton
+def save_html_to_file(html_content, output_file):
+    with open(output_file, 'w', encoding='utf-8') as fl:
+        fl.write(html_content)
+
+
+html = markdown.markdown(md)
+output_html = os.path.join(current_dir, 'md', 'Gryo_species.htm')
+save_html_to_file(html, output_html)
+
+```
 
 5. Open the Markdown file `G_species.md` from the `md` folder in VScode and click Ctrl+Shift+V (Ctrl+Shift+V on macOS). The Markdown will be rendered into a formatted document that looks like this:
 
@@ -111,34 +164,9 @@ This part is optional, but we will show it as a demonstration.
 - [female organism](http://purl.obolibrary.org/obo/UBERON_0003100), [mesoscutum](http://purl.obolibrary.org/obo/HAO_0000575): [convex](http://purl.obolibrary.org/obo/PATO_0001355);
 - [female organism](http://purl.obolibrary.org/obo/UBERON_0003100), [metasoma](http://purl.obolibrary.org/obo/HAO_0000626): [red](http://purl.obolibrary.org/obo/PATO_0000322);
 
-# Now, let's try to do some descriptions by ourselves!!!
 
-- You can use the template below as a quick-start:
 
-  ```py
-  OTU = {
-
-    DATA = {
-
-      # Remove hashs and change if desired.
-      # The metadata below uses information from additional sources such as Darwin Core and GBIF, and ontologies such as the 'Comparative Data Analysis Ontology' (CDAO) and 'Information Artifacts Ontology' (IAO).
-
-      cdao-TU:id-4f03cd .iao-denotes uberon-female_organism:id-2c5eb8[linksTraits = True, this = True, cls = 'dwc-Organism'] .rdfs-label 'org_my_hym_species';
-      # cdao-TU:id-4f03cd .rdfs-label 'otu_my_hym_species';
-      # cdao-TU:id-4f03cd .iao-denotes gbif-Bombus;
-
-    }
-
-    TRAITS = {
-
-      this > aism-protibia >> pato-black;
-      this > hao-mesoscutum >> pato-convex;
-      this > hao-metasoma >> pato-red;
-
-    }
-
-  }
-  ```
+# Relevant Info
 
 - Part 1. The main types of semantic constructs ([quick overview](https://github.com/diegosasso/workshop_ISH2023/wiki/Introduction-to-Phenoscript-Language)).
 
