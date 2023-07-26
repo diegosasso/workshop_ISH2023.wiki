@@ -120,12 +120,12 @@ This part is optional, but we will show it as a demonstration.
 
     DATA = {
 
-          # Remove hashs and change if desired.
-          # The metadata below uses information from additional sources such as Darwin Core and GBIF, and ontologies such as the 'Comparative Data Analysis Ontology' (CDAO) and 'Information Artifacts Ontology' (IAO).
+      # Remove hashs and change if desired.
+      # The metadata below uses information from additional sources such as Darwin Core and GBIF, and ontologies such as the 'Comparative Data Analysis Ontology' (CDAO) and 'Information Artifacts Ontology' (IAO).
 
-          cdao-TU:id-4f03cd .iao-denotes uberon-female_organism:id-2c5eb8[linksTraits = True, this = True, cls = 'dwc-Organism'] .rdfs-label 'org_my_hym_species';
-          # cdao-TU:id-4f03cd .rdfs-label 'otu_my_hym_species';
-          # cdao-TU:id-4f03cd .iao-denotes gbif-Bombus;
+      cdao-TU:id-4f03cd .iao-denotes uberon-female_organism:id-2c5eb8[linksTraits = True, this = True, cls = 'dwc-Organism'] .rdfs-label 'org_my_hym_species';
+      # cdao-TU:id-4f03cd .rdfs-label 'otu_my_hym_species';
+      # cdao-TU:id-4f03cd .iao-denotes gbif-Bombus;
 
     }
 
