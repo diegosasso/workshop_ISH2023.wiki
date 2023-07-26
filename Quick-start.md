@@ -157,7 +157,7 @@ save_html_to_file(html, output_html)
 
 ```
 
-5. Open the Markdown file `G_species.md` from the `md` folder in VScode and click Ctrl+Shift+V (Ctrl+Shift+V on macOS). The Markdown will be rendered into a formatted document that looks like this:
+5. Open the Markdown file `Gryo_species.md` from the `md` folder in VScode and click Ctrl+Shift+V (Ctrl+Shift+V on macOS). The Markdown will be rendered into a formatted document that looks like this:
 
 <!-- Genus species -->
 - [female organism](http://purl.obolibrary.org/obo/UBERON_0003100), [protibia](http://purl.obolibrary.org/obo/AISM_0000067): [black](http://purl.obolibrary.org/obo/PATO_0000317);
